@@ -1,0 +1,5 @@
+Problem - The payment execution in the bank uses its own engine to process payment. I has created a kafka queue to ingress payment in pacs.008 format and provide notifications in another queue pacs.002, pacs.004 and other admin informations. The loan disbursement system used in Bank is Loan IQ. We need to build a middleware to send and receive payment instructions for loanIQ loan payments and drawdowns which are interfaced through MQ.
+
+Solution - Create a middle ware to convert payment instructions that are repayments and drawdowns coming from LOanIQ MQ in its own canonical format to PACS.008 and send it to the payment engine Kafka topics. For all the notifications coming in covert from pacs.002 or pacs.004 or pacs.008 convert to Loan IQ canonical and drop it to the MQ. The system should be resilent and ensure atomicity.
+
+Let is have a minimal persistant layer that can hold the translation in motion between Kafka and MQ.
